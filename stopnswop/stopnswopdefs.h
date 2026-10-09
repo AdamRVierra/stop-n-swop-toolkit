@@ -1,11 +1,17 @@
-//This file will continued to be updated to gain support of N64 games that wish to use this method.
+//This file will continue to be updated to support additional N64 games using this method.
 #ifndef STOPNSWOPDEFS_H
 #define STOPNSWOPDEFS_H
 
-enum SNS_GameID {  // Add your own game here and collaborate with others using this to not conflict IDs.  Supports up to 255 games.
+enum SNS_GameID {  // Add your own game here and collaborate with others using this to not conflict IDs.  Supports up to 254 games.
 	SNS_GAMEID_CHECKGAME = 0,
 	SNS_GAMEID_BANJOKAZOOIE = 1,
-	SNS_GAMEID_STOPNSWOP    = 2
+	SNS_GAMEID_BANJOTOOIE = 2,
+	SNS_GAMEID_CONKER = 3,
+	SNS_GAMEID_DONKEYKONG64 = 4,
+	
+	SNS_GAMEID_NINJAWING = 8,
+	
+	SNS_GAMEID_STOPNSWOP = 255
 };
 
 enum SNS_BANJOKAZOOIE { // Each origin game has their own index table of items/flags. Supports up to 256 per game.
@@ -25,5 +31,19 @@ enum SNS_BANJOKAZOOIE { // Each origin game has their own index table of items/f
 	SNS_BANJOKAZOOIE_CYANEGG_UNLOCKED = 13, 
 	SNS_BANJOKAZOOIE_ICEKEY_UNLOCKED = 14
 };
+
+enum SNS_BANJOTOOIE { 
+	SNS_BANJOTOOIE_BANJO_BUST = 0,
+	SNS_BANJOTOOIE_BANJO_BUST_UNLOCKED = 1
+}; 
+
+enum SNS_CONKER { 
+	SNS_CONKER_RESERVED = 0
+}; 
+
+enum SNS_DONKEYKONG64 { 
+	SNS_DONKEYKONG64_DK_BUST = 0,
+	SNS_DONKEYKONG64_DK_BUST_UNLOCKED = 1
+}; 
 
 #endif 
