@@ -151,11 +151,34 @@ void rsp_bzero_async(uint32_t rdram, int size)
     }
 }
 
+// rsp_bzero_async, but leaves the Stop 'n' Swop payload kept at SNS_ORIGIN alone.
+static void sns_bzero_async(uint32_t rdram, int size)
+{
+    uint32_t start = rdram & 0x1FFFFFFF;
+    uint32_t end = start + size;
+    uint32_t keep = SNS_ORIGIN & 0x1FFFFFFF;
+    uint32_t keepEnd = keep + SNS_ORIGIN_LENGTH;
+
+    if (end <= keep || start >= keepEnd) {
+        rsp_bzero_async(rdram, size);
+        return;
+    }
+
+    if (start < keep)
+        rsp_bzero_async(start, keep - start);
+
+    if (end > keepEnd)
+        rsp_bzero_async(keepEnd, end - keepEnd);
+}
+
 // Callback for rdram_init. We use this to clear the memory banks
 // as soon as they are initialized. We use RSP DMA to do this which
 // is very quick (~2.5 ms for 1 MiB), and we do that in background
 // anyway. RSP DMA allows max 1 MiB per transfer, so we need to
 // schedule two transfers for each bank.
+// sns_scan state carried across the per-chip calls on cold boot. Kept in .data on purpose: a .bss variable
+__attribute__((section(".data"))) static int snsColdFound = 0;
+
 static void mem_bank_init(int chip_id, bool last)
 {
     if (chip_id == -1) {
@@ -173,8 +196,19 @@ static void mem_bank_init(int chip_id, bool last)
         size -= TOTAL_RESERVED_SIZE;
     }
 	
-	sns_scan(0xA0000000u + base, size);
-    rsp_bzero_async(base, size);
+	if (base == 2*1024*1024)
+		sns_save_fingerprint(); // Banjo-Kazooie's RAM it reads is in this chip
+	
+	snsColdFound = sns_scan(0xA0000000u + base, size, snsColdFound);
+	
+	if (last && snsColdFound == 0)
+		sns_clear_origin();
+	
+	if (base == 0) {
+		sns_bzero_async(0x400, size - 0x400);
+	} else {
+		sns_bzero_async(base, size);
+	}
 }
 
 // This function is placed by the linker script immediately below the stage1()
@@ -261,8 +295,15 @@ void stage1(void)
         // might boot a game that does, and that game shouldn't clear
         // 0x80000318).
         rsp_bzero_init(bbplayer);
-		sns_scan(0xA0000000u, memsize);
-        rsp_bzero_async(0xA0000400, memsize);
+		sns_save_fingerprint();
+		
+		int sns_found = sns_scan(0xA0000000u, memsize, 0);
+		
+		if (sns_found == 0) {
+			sns_clear_origin();
+		}
+		
+        sns_bzero_async(0xA0000400, memsize);
     }
 
     debugf("Total memory: ", memsize);
@@ -279,9 +320,6 @@ void stage1(void)
     *PI_CART_ADDR = (uint32_t)stage2_start - 0xA0000000;
 
     while (*SP_DMA_BUSY) {}         // Make sure RDRAM clearing is finished before reading data
-	
-	
-
     *PI_WR_LEN = stage2_size-1;
 
     // Clear D/I-cache, useful after warm boot. Maybe not useful for cold
@@ -321,4 +359,3 @@ void stage1(void)
     goto *rdram_stage2;
 }
 
-#include "stopnswop/stopnswop.c"

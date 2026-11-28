@@ -1,4 +1,8 @@
-/build/
-/filesystem/
-stopnswop.z64
-ipl3_dev.z64
+/n64/example/build/
+/n64/example/filesystem/
+/n64/example/stopnswop_example_n64.z64
+/n64/tests/
+sc64-firmware-backup.bin
+Thumbs.db
+desktop.ini
+.vscode/
