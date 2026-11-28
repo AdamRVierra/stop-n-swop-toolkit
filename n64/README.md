@@ -15,7 +15,7 @@ The other methods work on any N64.
  - SummerCart64: any N64 works, and you can use a *Banjo-Kazooie* ROM instead of the cartridge.
  
 2. *Download the example ROM under releases*
- - Download the [latest release](https://github.com/AdamRVierra/stop-n-swop-toolkit/releases).  
+ - Download the [latest release](https://github.com/AdamRVierra/stop-n-swop-toolkit/releases/tag/N64).  
  - Add it to your flash cart, either as direct-to-boot or from a menu.
  - SummerCart64: copy `summercart/sc64menu.n64` to your SD card (replacing the old one), connect the SummerCart64 to your PC with a USB-A to USB-C cable (like a phone charging cable), and run `summercart/flash-sns-firmware.bat`. Both are the official menu and firmware, modified to keep *Stop 'n' Swop* data across resets.
  
@@ -47,7 +47,7 @@ The other methods work on any N64.
 
 ## Building the Example
 1. *Prerequisites*:
- - [Download Latest Source Code](https://github.com/AdamRVierra/stop-n-swop-toolkit/releases/) or run ```git clone https://github.com/AdamRVierra/stop-n-swop-toolkit.git ```
+ - [Download Latest Source Code](https://github.com/AdamRVierra/stop-n-swop-toolkit/releases/tag/N64) or run ```git clone https://github.com/AdamRVierra/stop-n-swop-toolkit.git ```
  - [Install libdragon environment](https://github.com/DragonMinded/libdragon/wiki/Installing-libdragon)
 
 2. *Building a ROM*
