@@ -20,7 +20,8 @@ This project is for educational and preservation purposes.
  - [Banjo-Kazooie Disassembly](https://github.com/n64decomp/banjo-kazooie) for many notes
  - Swako and [his video](https://www.youtube.com/watch?v=sHQbswTkEjQ) for inspiration
 
-## Contact
+## Links + Contact
+- [Subreddit](https://www.reddit.com/r/StopNSwop/)
 - [adam@adamvierra.com](mailto:adam@adamvierra.com)
 - [kbmadam.bsky.social](https://bsky.app/profile/kbmadam.bsky.social)
 - [@Koolboyman](https://x.com/Koolboyman)
